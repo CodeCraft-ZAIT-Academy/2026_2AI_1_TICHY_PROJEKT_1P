@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusto Rustico - Rezervácia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="hlavicka">
+        <h1 class="logo">Gusto Rustico</h1>
+        <div class="menu">
+            <a href="index.html">Domov</a>
+            <a href="o-nas.html">O nás</a>
+            <a href="menu.html">Menu</a>
+            <a href="galeria.html">Galéria</a>
+            <a href="kontakt.html">Kontakt</a>
+        </div>
+        <a href="reserve.html" class="reserve-btn">Rezervovať stôl</a>
+    </header>
+
+    <main>
+        <h2 style="text-align: center;">Rezervácia stola</h2>
+        <p style="text-align: center;">Vyplňte prosím nasledujúce údaje pre rezerváciu stola.</p>
+        <form class="formular" onsubmit="odoslat(event)">
+            <label for="meno">Meno a Priezvisko:</label>
+            <input type="text" id="meno" name="meno" placeholder="Jan Novak" required>
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" placeholder="jan.novak@example.com" required>
+            <label for="telefon">Telefónne číslo:</label>
+            <input type="tel" id="telefon" name="telefon" placeholder="+421 123 456 789" required>
+            <label for="datum">Dátum rezervácie:</label>
+            <input type="date" id="datum" name="datum" required>
+            <label for="cas">Čas rezervácie:</label>
+            <input type="time" id="cas" name="cas" required>
+            <br>
+            <label for="pocet">Počet osôb:</label>
+            <select id="osoby" name="osoby">
+                <option value="1">1 osoba</option>
+                <option value="2">2 osoby</option>
+                <option value="3">3 osoby</option>
+                <option value="4">4 osoby</option>
+                <option value="5">5 osôb</option>
+                <option value="6">6 osôb</option>
+                <option value="7">7 osôb</option>
+            </select>
+            <label>Sedenie:</label>
+            <div  class="radio-riadok">
+                <input  type="radio" id="vnutri" name="typ_stola" value="vnutri" checked>
+                <label  for="vnutri">Vnútri</label>
+                <input type="radio" id="terasa" name="typ_stola" value="terasa">
+                <label  for="terasa">Terasa</label>
+
+            </div>
+            <label for="poznamka">Poznámka</label>
+            <textarea id="poznamka" name="poznamka"
+                placeholder="Pridajte akúkoľvek poznámku k vašej rezervácii..."></textarea>
+            <button type="submit" class="reserve-btn">Odoslať rezerváciu</button>
+            <p id="sprava">Ďakujeme za vašu rezerváciu!</p>
+        </form>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2026 Gusto Rustico. Všetky práva vyhradené. | Autor: Matúš Tichý</p>
+            <div class="footer-links">
+                <a href="https://github.com/MatusTichy222/2026_2AI_1_TICHY_PROJEKT-POLROK.git" target="_blank"
+                    rel="noopener noreferrer">
+                    GitHub Repozitár
+</body>
+
+</html>

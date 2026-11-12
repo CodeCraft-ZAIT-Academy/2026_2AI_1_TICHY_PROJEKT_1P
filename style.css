@@ -4,18 +4,38 @@
     --bg-color: #FAF8F5;
     --text-color: #2C3E50;
 
+    footer {
+        background-color: var(--text-color);
+        color: var(--bg-color);
+        padding: 30px 0;
+        text-align: center;
+        margin-top: 50px;
+        margin: 0;
+    }
+
+    .main1 {
+        margin: 40px;
+    }
     body {
         background-color: var(--bg-color);
         color: var(--text-color);
         font-family: 'Poppins', sans-serif;
-        margin: 40px;
+        margin: 0;
+    }
+
+    a {
+        color: var(--primary-color);
+        text-decoration: none;
     }
 
     h1,
-    h2,
-    h3 {
+    h2{
         font-family: 'Playfair Display', serif;
         color: var(--primary-color);
+    }
+    h3 {
+        font-family: 'Playfair Display', serif;
+        color: var(--secondary-color);
     }
 
     .reserve-btn {
@@ -29,6 +49,34 @@
         transition: background-color 0.3s ease;
         border-radius: 25px;
         margin-left: 15px;
+    }
+
+    .btn-svetle {
+        background-color: transparent;
+        color: var(--primary-color);
+        border: 2px solid var(--primary-color);
+    }
+
+    .hero {
+        background-image: linear-gradient(rgba(44, 62, 80, 0.7), rgba(44, 62, 80, 0.7)), url('img/photo-1517248135467-4c7edcad34c4.jpg');
+        background-size: cover;
+        background-position: center;
+        color: var(--bg-color);
+        text-align: center;
+        padding: 150px 20px;
+        border-radius: 15px;
+    }
+
+    .hero h1 {
+        color: var(--bg-color);
+        font-size: 3rem;
+        margin-bottom: 10px;
+        
+    }
+
+    .hero .btn-svetle {
+        color: var(--bg-color);
+        border-color: var(--bg-color);
     }
 
     .menu {
@@ -47,14 +95,31 @@
         color: var(--secondary-color);
     }
 
-    footer {
-        background-color: var(--text-color);
-        color: var(--bg-color);
-        padding: 20px 0;
-        text-align: center;
-        font-size: 0.9rem;
-        margin-top: auto;
+
+    .formular {
+        background-color: var(--bg-color);
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
     }
+
+    .formular label {
+        display: block;
+        margin-top: 15px;
+        font-weight: 600;
+    }
+
+    .radio-riadok label {
+        display: inline;
+        font-weight: 400;
+        margin-right: 15px;
+    }
+
+    
+
+    
 
     .hlavicka {
         background-color: var(--bg-color);
@@ -62,6 +127,8 @@
         grid-template-columns: auto 1fr auto;
         align-items: center;
         padding: 10px 0;
+
+
 
         .footercontainer {
             max-width: 1200px;
@@ -79,4 +146,5 @@
             transition: color 0.3s ease;
         }
     }
+
 }
