@@ -16,6 +16,29 @@
     .main1 {
         margin: 40px;
     }
+    @media (max-width: 480px) {
+        body{
+            padding:8, 15px ;
+        }
+        .hlavicka{
+            grid-template-columns: 1fr;
+            justify-items: center;
+            gap: 10px;
+        }
+        .menu{
+            flex-wrap: wrap;
+        }
+        .o-nas-box{
+            flex-direction: column;
+        }
+        .hero h1{
+            font-size: 2rem;
+        }
+        footer{
+            margin: 0 -15px;
+        }
+
+    }
 
     body {
         background-color: var(--bg-color);
@@ -54,8 +77,8 @@
     }
 
     .btn-svetle {
-        background-color: transparent;
-        color: var(--primary-color);
+        background-color: var(--text-color);
+        color: var(--text-color);
         border: 2px solid var(--primary-color);
     }
 
@@ -155,7 +178,29 @@
     .hodnoty li {
         margin-bottom: 8px;
     }
-
+    .alergen{
+        cursor: help;
+        border-bottom: 1px dotted var(--text-color);
+    }
+    table{
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 30px;
+        background-color: var(--bg-color);
+    }
+    th{
+        background-color: var(--primary-color);
+        color: var(--bg-color);
+        padding: 12px;
+        text-align: left;
+    }
+    td{
+        padding: 12px;
+        border-bottom: 1px solid #ddd;
+    }
+    tr:hover td{
+        background-color: #fff4e8;
+    }
     .karta {
         background-color: white;
         padding: 20px;
@@ -239,5 +284,6 @@
             transition: color 0.3s ease;
         }
     }
+
 
 }
