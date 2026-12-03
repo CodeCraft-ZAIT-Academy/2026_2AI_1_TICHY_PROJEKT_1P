@@ -3,7 +3,7 @@
     --secondary-color: #E67E22;
     --bg-color: #FAF8F5;
     --text-color: #2C3E50;
-
+}
     footer {
         background-color: var(--text-color);
         color: var(--bg-color);
@@ -13,32 +13,146 @@
         margin: 0;
     }
 
+    .socialne a {
+        font-size: 2rem;
+        color: var(--bg-color);
+        margin-right: 15px;
+        transition: color 0.3s ease;
+    }
+
+    .socialne a:hover {
+        color: var(--primary-color);
+    }
+
     .main1 {
         margin: 40px;
     }
-    @media (max-width: 480px) {
-        body{
-            padding:8, 15px ;
+    /* notebook / velky tablet */
+    @media (max-width: 1000px){
+        .hlavicka{
+            grid-template-columns: 1fr auto;
+            row-gap: 10px;
+        }
+        .menu{
+            grid-column: 1 / -1;
+            order: 3;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+        }
+        .karty{
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .cisla{
+            grid-template-columns: repeat(2, minmax(0, 1fr));   
+        }
+        .hero {
+            padding: 60px 20px;
+
+        }
+        .hero h1{
+            font-size: 2.5rem;
+        }
+    }
+     @media (max-width: 700px){
+        h2{
+            font-size: 1.5rem;
+
         }
         .hlavicka{
             grid-template-columns: 1fr;
             justify-items: center;
-            gap: 10px;
+            text-align: center;
+            padding: 15px;
+            margin-top: 10px;
+            margin-bottom: 10px;
         }
         .menu{
-            flex-wrap: wrap;
+            justify-content: center;
+            order: 0;
+
+        }
+        .menu a{
+            padding: 6px 0;
+
+        }
+        main{
+            padding: 10px 0 30px 0;
+
+        }
+        .karty,
+        .kontakt-box{
+            grid-template-columns: minmax(0, 1fr);
         }
         .o-nas-box{
             flex-direction: column;
+            gap: 20px;
+            text-align: center;
+
+        }
+        .hodnoty{
+            padding-left: 20px;
+        }
+        .hero{
+            padding: 40px 15px;
         }
         .hero h1{
             font-size: 2rem;
         }
-        footer{
-            margin: 0 -15px;
+         
+        .hero, .reserve-btn{
+            display: block;
+            max-width: 240px;
+            margin: 12px auto;
+            text-align: center;
         }
-
+        table{
+            font-size: 0.9rem;
+        }
+        th, td{
+            padding: 8px;
+        }
+        .formular{
+            padding: 20px 15px;
+        }
+        .formular input[type="date"],
+        .formular input[type="time"]{
+            min-width: 0;
+            max-width: 100%;
+            appearance: none;
+            background-color: var(--bg-color);
+            min-height: 42px;
+        }
+        .info-box{
+            padding: 15px;
+        }
+        .mapa{
+            height: 160px;
+        }
+        main > p > .reserve-btn, .kontakt-box, .reserve-btn{
+            display: inline-block;
+            margin-top: 5px;
+        }
     }
+     @media (max-width: 400px){
+        .hero h1{
+            font-size: 1.7rem;
+        }
+        .hero p{
+            font-size: 1rem;
+        }
+        .cislo{
+            font-size: 2rem;
+        }
+        table{
+            font-size: 0.8rem;
+        }
+        th,td{
+            padding: 6px;
+        }
+        .karta{
+            padding: 20px 15px;
+        }
+     }
 
     body {
         background-color: var(--bg-color);
@@ -178,29 +292,35 @@
     .hodnoty li {
         margin-bottom: 8px;
     }
-    .alergen{
+
+    .alergen {
         cursor: help;
         border-bottom: 1px dotted var(--text-color);
     }
-    table{
+
+    table {
         width: 100%;
         border-collapse: collapse;
         margin-bottom: 30px;
         background-color: var(--bg-color);
     }
-    th{
+
+    th {
         background-color: var(--primary-color);
         color: var(--bg-color);
         padding: 12px;
         text-align: left;
     }
-    td{
+
+    td {
         padding: 12px;
         border-bottom: 1px solid #ddd;
     }
-    tr:hover td{
+
+    tr:hover td {
         background-color: #fff4e8;
     }
+
     .karta {
         background-color: white;
         padding: 20px;
@@ -286,4 +406,3 @@
     }
 
 
-}
