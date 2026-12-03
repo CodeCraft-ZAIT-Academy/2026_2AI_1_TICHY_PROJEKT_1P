@@ -14,7 +14,6 @@
 
 html {
     -webkit-text-size-adjust: 100%;
-    overflow-x: hidden;
 }
 
 footer {
@@ -43,7 +42,7 @@ footer {
 }
 
 main div {
-    min-width: none;
+    min-width: 0;
 }
 
 iframe {
@@ -56,8 +55,12 @@ iframe {
 
 /* notebook / velky tablet */
 @media (max-width: 1000px) {
+    :root {
+        --okraj: 25px;
+    }
+
     .hlavicka {
-        grid-template-columns: 1fr auto;
+        grid-template-columns: 1fr auto !important;
         row-gap: 10px;
     }
 
@@ -69,16 +72,23 @@ iframe {
     }
 
     .karty {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+
+    .karty .karta:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
     .cisla {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
     .hero {
         padding: 60px 20px;
-
     }
 
     .hero h1 {
@@ -87,13 +97,16 @@ iframe {
 }
 
 @media (max-width: 700px) {
+    :root {
+        --okraj: 15px;
+    }
+
     h2 {
         font-size: 1.5rem;
-
     }
 
     .hlavicka {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
         justify-items: center;
         text-align: center;
         padding: 15px;
@@ -101,32 +114,36 @@ iframe {
         margin-bottom: 10px;
     }
 
+    .logo {
+        font-size: 1.6rem;
+    }
+
     .menu {
         justify-content: center;
         order: 0;
-
     }
 
     .menu a {
         padding: 6px 0;
-
     }
 
     main {
         padding: 10px 0 30px 0;
-
     }
 
     .karty,
     .kontakt-box {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(0, 1fr) !important;
     }
 
     .o-nas-box {
         flex-direction: column;
         gap: 20px;
         text-align: center;
+    }
 
+    .o-nas-box svg {
+        width: 120px;
     }
 
     .hodnoty {
@@ -142,12 +159,16 @@ iframe {
         font-size: 2rem;
     }
 
-    .hero,
-    .reserve-btn {
+    .hero .reserve-btn {
         display: block;
         max-width: 240px;
         margin: 12px auto;
         text-align: center;
+    }
+
+    .foto {
+        height: 140px;
+        font-size: 0.9rem;
     }
 
     table {
@@ -169,7 +190,7 @@ iframe {
         max-width: 100%;
         -webkit-appearance: none;
         appearance: none;
-        background-color: var(--bg-color);
+        background-color: white;
         min-height: 42px;
     }
 
@@ -181,15 +202,18 @@ iframe {
         height: 160px;
     }
 
-    main>p>.reserve-btn,
-    .kontakt-box,
-    .reserve-btn {
+    main > p > .reserve-btn,
+    .kontakt-box .reserve-btn {
         display: inline-block;
         margin-top: 5px;
     }
 }
 
 @media (max-width: 400px) {
+    .logo {
+        font-size: 1.4rem;
+    }
+
     .hero h1 {
         font-size: 1.7rem;
     }
@@ -200,6 +224,12 @@ iframe {
 
     .cislo {
         font-size: 2rem;
+    }
+
+    .foto {
+        height: 120px;
+        font-size: 0.8rem;
+        padding: 8px;
     }
 
     table {
@@ -216,13 +246,27 @@ iframe {
     }
 }
 
+@media (hover: none) {
+    .karta:hover,
+    .foto:hover {
+        transform: none;
+    }
+}
+
+.kontakt-box a.reserve-btn {
+    color: var(--bg-color);
+}
+
+.kontakt-box a.reserve-btn:hover {
+    color: var(--bg-color);
+}
+
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: 'Poppins', sans-serif;
     margin: 0;
     padding: 0 var(--okraj);
-    overflow-x: hidden;
 }
 
 a {
@@ -453,9 +497,10 @@ video {
     height: auto;
 }
 
-.karty,
-.kontakt-box,
-.cisla {
+.karty > *,
+.kontakt-box > *,
+.galeria > *,
+.cisla > * {
     min-width: 0;
 }
 
